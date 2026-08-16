@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusBites</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E8341C;
+            --red-dark: #c42a15;
+            --green: #1DB954;
+            --cream: #FFF8F0;
+            --dark: #1A1210;
+            --muted: #7A6E6A;
+            --card-bg: #FFFFFF;
+            --border: #EDE8E3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 900; letter-spacing: -0.5px; cursor: pointer;}
+        .logo span { color: var(--red); }
+        nav a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        nav a:hover { color: white; }
+
+        /* ── BUTTONS ── */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+        .btn:active { transform: translateY(0); }
+        .btn-red { background: var(--red); color: white; }
+        .btn-green { background: var(--green); color: white; }
+        .btn-dark { background: var(--dark); color: white; }
+        .btn-outline { background: transparent; color: var(--dark); border: 2px solid var(--dark); }
+        .btn:disabled {
+            background: var(--border);
+            color: var(--muted);
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* ── FORM FIELDS ── */
+        .field {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            background: var(--cream);
+            color: var(--dark);
+            margin-bottom: 12px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .field:focus { border-color: var(--red); }
+        select.field { cursor: pointer; }
+        textarea.field { resize: vertical; min-height: 110px; }
+
+        /* ── AUTH CARD ── */
+        .auth-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: var(--cream); }
+        .auth-card { background: white; border-radius: 16px; padding: 40px; width: 100%; max-width: 380px; box-shadow: 0 2px 40px rgba(0,0,0,0.08); }
+        .auth-card h2 { font-family: 'Fraunces', serif; font-size: 1.9rem; margin-bottom: 6px; color: var(--dark); }
+        .auth-card .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+        .auth-link { font-size: 0.88rem; color: var(--muted); margin-top: 18px; text-align: center; }
+        .auth-link a { color: var(--red); text-decoration: none; font-weight: 600; cursor: pointer; }
+
+        /* ── HERO ── */
+        .hero { flex: 1; display: grid; place-items: center; text-align: center; padding: 80px 24px; background: var(--dark); color: white; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200') center/cover; opacity: 0.18; }
+        .hero-inner { position: relative; max-width: 640px; }
+        .hero-tag { display: inline-block; background: var(--red); color: white; font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 14px; border-radius: 40px; margin-bottom: 20px; }
+        .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(2.5rem, 6vw, 4.2rem); font-weight: 900; line-height: 1.05; margin-bottom: 18px; }
+        .hero h1 em { color: var(--red); font-style: normal; }
+        .hero p { font-size: 1.05rem; color: rgba(255,255,255,0.7); margin-bottom: 32px; }
+        .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+        /* ── FEATURES STRIP ── */
+        .features { display: flex; justify-content: center; gap: 0; background: white; border-top: 1px solid var(--border); }
+        .feat { flex: 1; max-width: 280px; padding: 28px 24px; text-align: center; border-right: 1px solid var(--border); }
+        .feat:last-child { border-right: none; }
+        .feat-icon { font-size: 1.8rem; margin-bottom: 10px; }
+        .feat h4 { font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 4px; }
+        .feat p { font-size: 0.83rem; color: var(--muted); }
+
+        /* ── MENU ── */
+        .section-head { padding: 36px 32px 20px; text-align: center; }
+        .section-head h2 { font-family: 'Fraunces', serif; font-size: 2.2rem; margin-bottom: 6px; }
+        .section-head p { color: var(--muted); }
+        .menu-categories { display: flex; gap: 10px; justify-content: center; padding: 0 32px 28px; flex-wrap: wrap; }
+        .cat-pill { padding: 7px 18px; border-radius: 40px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border); background: white; color: var(--muted); transition: all 0.2s; }
+        .cat-pill.active { background: var(--dark); color: white; border-color: var(--dark); }
+        .menu-grid { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; padding: 0 32px 52px; }
+        .card { background: white; border-radius: 16px; overflow: hidden; width: 260px; box-shadow: 0 2px 16px rgba(0,0,0,0.07); transition: transform 0.22s, box-shadow 0.22s; position: relative; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(0,0,0,0.13); }
+        .card-img-wrap { position: relative; overflow: hidden; }
+        .card img { width: 100%; height: 175px; object-fit: cover; display: block; transition: transform 0.35s; }
+        .card:hover img { transform: scale(1.05); }
+        .card-badge { position: absolute; top: 12px; left: 12px; background: var(--red); color: white; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
+        .card-badge.veg { background: var(--green); }
+        .card-rating { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.65); color: white; font-size: 0.78rem; font-weight: 600; padding: 4px 9px; border-radius: 20px; backdrop-filter: blur(4px); }
+        .card-body { padding: 16px 18px 18px; }
+        .card-body h3 { font-family: 'Fraunces', serif; font-size: 1.15rem; margin-bottom: 4px; }
+        .card-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+        
+        .dish-meta { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .meta-tag { font-size: 0.7rem; background: var(--cream); color: var(--muted); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border); font-weight: 600; }
+        .stock-info { font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 4px; }
+        .stock-info.high { color: var(--green); }
+        .stock-info.low { color: #d97706; }
+        .stock-info.out { color: var(--muted); }
+        .card-footer { display: flex; align-items: center; justify-content: space-between; }
+        .card-body .price { color: var(--green); font-weight: 800; font-size: 1.1rem; }
+        .card-body .btn { padding: 9px 18px; font-size: 0.85rem; border-radius: 8px; }
+
+        /* ── CART ── */
+        .cart-wrap { flex: 1; display: flex; justify-content: center; padding: 40px 20px; background: var(--cream); }
+        .cart-box { background: white; border-radius: 16px; width: 100%; max-width: 460px; padding: 32px; box-shadow: 0 2px 40px rgba(0,0,0,0.08); }
+        .cart-box h2 { font-family: 'Fraunces', serif; font-size: 1.8rem; margin-bottom: 24px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+        .cart-item:last-of-type { border-bottom: none; }
+        .cart-item-name { font-weight: 500; }
+        .cart-item-qty { font-size: 0.85rem; color: var(--muted); }
+        .cart-item-price { font-weight: 700; color: var(--dark); }
+        .cart-total { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--dark); }
+        .cart-total span { font-family: 'Fraunces', serif; font-size: 1.1rem; }
+        .cart-total strong { font-family: 'Fraunces', serif; font-size: 1.4rem; color: var(--red); }
+
+        /* ── CHECKOUT ── */
+        .checkout-wrap { flex: 1; display: flex; justify-content: center; padding: 40px 20px; }
+        .checkout-box { background: white; border-radius: 16px; width: 100%; max-width: 420px; padding: 36px; box-shadow: 0 2px 40px rgba(0,0,0,0.08); height: fit-content; }
+        .checkout-box h2 { font-family: 'Fraunces', serif; font-size: 1.8rem; margin-bottom: 4px; }
+        .checkout-box .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.9rem; }
+        .amount-tag { background: var(--cream); border: 1.5px solid var(--border); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 0.95rem; }
+        .amount-tag strong { font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--red); }
+        .field-label { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; display: block; }
+
+        /* ── SUCCESS ── */
+        .success-wrap { flex: 1; display: grid; place-items: center; padding: 60px 20px; }
+        .success-box { background: white; border-radius: 20px; padding: 52px 48px; text-align: center; max-width: 380px; box-shadow: 0 4px 50px rgba(0,0,0,0.1); }
+        .check-circle { width: 72px; height: 72px; background: var(--green); border-radius: 50%; display: grid; place-items: center; font-size: 2rem; color: white; margin: 0 auto 24px; }
+        .success-box h2 { font-family: 'Fraunces', serif; font-size: 2rem; margin-bottom: 8px; }
+        .success-box p { color: var(--muted); margin-bottom: 6px; font-size: 0.95rem; }
+        .order-id { background: var(--cream); border-radius: 8px; padding: 10px 20px; font-family: monospace; font-size: 1.1rem; font-weight: 700; letter-spacing: 1px; margin: 18px auto; display: inline-block; }
+
+        /* ── ORDERS ── */
+        .orders-wrap { flex: 1; max-width: 640px; margin: 0 auto; padding: 40px 20px; width: 100%; }
+        .orders-wrap h2 { font-family: 'Fraunces', serif; font-size: 2rem; margin-bottom: 24px; }
+        .order-card { background: white; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border-left: 5px solid var(--green); display: flex; justify-content: space-between; align-items: center; }
+        .order-card.delivered { border-left-color: var(--border); }
+        .order-card h4 { font-family: 'Fraunces', serif; font-size: 1.05rem; margin-bottom: 4px; }
+        .order-card p { font-size: 0.88rem; color: var(--muted); }
+        .status { font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+        .status.preparing { background: #FFF3CD; color: #856404; }
+        .status.delivered { background: #D1FAE5; color: #065F46; }
+
+        /* ── ABOUT & CONTACT ── */
+        .about-wrap { flex: 1; max-width: 680px; margin: 0 auto; padding: 48px 20px; width: 100%; }
+        .about-hero { background: var(--dark); color: white; border-radius: 16px; padding: 48px; margin-bottom: 32px; position: relative; overflow: hidden; }
+        .about-hero::before { content: '🍔'; position: absolute; right: 30px; top: 20px; font-size: 5rem; opacity: 0.15; }
+        .about-hero h2 { font-family: 'Fraunces', serif; font-size: 2.2rem; margin-bottom: 12px; }
+        .about-hero p { color: rgba(255,255,255,0.7); line-height: 1.7; }
+        .perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .perk { background: white; border-radius: 12px; padding: 22px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+        .perk-icon { font-size: 1.5rem; margin-bottom: 10px; }
+        .perk h4 { font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 6px; }
+        .perk p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+        .contact-wrap { flex: 1; display: flex; justify-content: center; padding: 48px 20px; }
+        .contact-box { background: white; border-radius: 16px; padding: 40px; width: 100%; max-width: 440px; box-shadow: 0 2px 40px rgba(0,0,0,0.08); height: fit-content; }
+        .contact-box h2 { font-family: 'Fraunces', serif; font-size: 1.9rem; margin-bottom: 4px; }
+        .contact-box .sub { color: var(--muted); margin-bottom: 28px; font-size: 0.9rem; }
+
+        /* ── FOOTER ── */
+        .site-footer { background: var(--dark); color: rgba(255,255,255,0.7); padding: 60px 40px 30px; margin-top: auto; font-size: 0.95rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 40px; margin-bottom: 20px; }
+        .footer-col h3 { color: white; font-family: 'Fraunces', serif; font-size: 1.4rem; margin-bottom: 20px; }
+        .footer-col p { margin-bottom: 12px; line-height: 1.6; }
+        .footer-col a { color: rgba(255,255,255,0.7); text-decoration: none; display: block; margin-bottom: 12px; transition: color 0.2s, transform 0.2s; }
+        .footer-col a:hover { color: var(--red); transform: translateX(5px); }
+        .footer-bottom { text-align: center; color: rgba(255,255,255,0.4); font-size: 0.85rem; }
+        .footer-socials { display: flex; gap: 16px; margin-top: 24px; }
+        .footer-socials a { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: white; transition: background 0.2s, transform 0.2s; font-weight: 700; font-size: 1.2rem; }
+        .footer-socials a:hover { background: var(--red); transform: translateY(-3px); }
+
+        /* ── TOAST ── */
+        .toast { position: fixed; bottom: 24px; right: 24px; background: var(--dark); color: white; padding: 14px 22px; border-radius: 10px; font-size: 0.9rem; font-weight: 500; opacity: 0; transform: translateY(8px); transition: all 0.3s; pointer-events: none; z-index: 999; border-left: 4px solid var(--green); }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        /* ── ANIMATIONS & PAGE MGMT ── */
+        .card { transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease; }
+        .card.filtering { transform: scale(0.9) !important; opacity: 0; pointer-events: none; }
+        .card.hide { display: none !important; }
+        .page { display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+        
+        /* Single Page Application Logic */
+        .page:not(.active) { display: none !important; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal.delay-1 { transition-delay: 0.1s; }
+        .reveal.delay-2 { transition-delay: 0.2s; }
+        .reveal.delay-3 { transition-delay: 0.3s; }
+
+        /* ── PREMIUM SPLIT AUTH ── */
+        .split-auth-wrap { display: flex; min-height: 100vh; width: 100%; }
+        .split-auth-image { flex: 1; background: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1200') center/cover no-repeat; position: relative; display: none; }
+        @media (min-width: 900px) { .split-auth-image { display: block; } }
+        .split-auth-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,16,0.95), rgba(26,18,16,0.2)); }
+        .split-auth-quote { position: absolute; bottom: 80px; left: 80px; color: white; z-index: 2; max-width: 450px; }
+        .split-auth-quote h3 { font-family: 'Fraunces', serif; font-size: 3rem; line-height: 1.1; margin-bottom: 16px; }
+        .split-auth-quote p { opacity: 0.85; font-size: 1.1rem; line-height: 1.6; }
+        .split-auth-form-area { flex: 1; max-width: 600px; display: flex; flex-direction: column; background: var(--cream); padding: 40px; position: relative; }
+        .split-auth-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; }
+        .split-auth-form-area .auth-card { box-shadow: none; background: transparent; padding: 0; max-width: 400px; margin: auto; width: 100%; }
+        .split-auth-form-area .auth-card h2 { font-size: 2.8rem; margin-bottom: 8px; }
+        .split-auth-form-area .auth-card .sub { font-size: 1.05rem; margin-bottom: 32px; }
+
+        a:focus, button:focus, input:focus { outline: 2px solid var(--red); outline-offset: 2px; }
+
+        @media (max-width: 600px) {
+            .features { flex-direction: column; align-items: center; }
+            .feat { border-right: none; border-bottom: 1px solid var(--border); max-width: 100%; width: 100%; }
+            .perks { grid-template-columns: 1fr; }
+            header { padding: 12px 18px; }
+            nav a { margin-left: 12px; font-size: 0.82rem; }
+            .about-hero { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page-home" class="page active">
+        <header>
+            <div class="logo" onclick="navigateTo('page-home')">Campus<span>Bites</span></div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">About</a>
+                <a href="cart.html" class="cart-nav-count">🛒 Cart (0)</a>
+                <a href="login.html">Login</a>
+            </nav>
+        </header>
+        <div class="hero">
+            <div class="hero-inner reveal">
+                <div class="hero-tag reveal delay-1">🚀 Campus delivery, now live</div>
+                <h1 class="reveal delay-2">Craving something <em>good?</em></h1>
+                <p class="reveal delay-3">Campus food delivered right to your desk — fast, affordable, and made for student life.</p>
+                <div class="hero-btns reveal delay-3">
+                    <button onclick="navigateTo('page-menu')" class="btn btn-red">Order Now</button>
+                    <button onclick="navigateTo('page-signup')" class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.4);">Join Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="features">
+            <div class="feat reveal delay-1"><div class="feat-icon">⚡</div><h4>Quick Delivery</h4><p>Right to your hostel room in under 30 minutes</p></div>
+            <div class="feat reveal delay-2"><div class="feat-icon">💸</div><h4>Student Pricing</h4><p>Every item priced for the campus budget</p></div>
+            <div class="feat reveal delay-3"><div class="feat-icon">📱</div><h4>Easy Payments</h4><p>UPI, cards, or cash on delivery</p></div>
+        </div>
+        <div class="section-head reveal" style="padding-top: 60px;">
+            <h2>How CampusBites Works</h2>
+            <p>Get your favorite meals in 3 simple steps</p>
+        </div>
+        <div class="features" style="border-top: none; padding-bottom: 60px;">
+            <div class="feat reveal delay-1"><div class="feat-icon">1️⃣</div><h4>Browse Menu</h4><p>Explore today's special campus meals and snacks.</p></div>
+            <div class="feat reveal delay-2"><div class="feat-icon">2️⃣</div><h4>Place Order</h4><p>Add to cart and checkout smoothly with student discounts.</p></div>
+            <div class="feat reveal delay-3"><div class="feat-icon">3️⃣</div><h4>Enjoy!</h4><p>Fast delivery straight to your hostel or department.</p></div>
+        </div>
+        <footer class="site-footer reveal">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>CampusBites</h3>
+                    <p>Your premium campus food delivery. Made for students, by students.</p>
+                    <div class="footer-socials"><a href="#">X</a><a href="#">IG</a><a href="#">FB</a></div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <a href="menu.html">Our Menu</a>
+                    <a href="about.html">About Us</a>
+                    <a href="login.html">Login</a>
+                    <a href="signup.html">Create Account</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Customer Care</h3>
+                    <p>Need help with your order? We're here for you 24/7.</p>
+                    <a href="mailto:support@campusbites.com">✉ support@campusbites.com</a>
+                    <a href="tel:+918888888888">📞 +91 88888-88888</a>
+                    <a href="contact.html">Send Feedback</a>
+                </div>
+            </div>
+            <div class="footer-bottom">&copy; 2026 CampusBites Inc. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <div id="page-menu" class="page">
+        <header>
+            <div class="logo" onclick="navigateTo('page-home')">Campus<span>Bites</span></div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="cart.html" class="cart-nav-count">🛒 Cart (0)</a>
+            </nav>
+        </header>
+        <div class="section-head">
+            <h2>Today's Specials</h2>
+            <p>Fresh picks from your campus canteen, updated daily</p>
+        </div>
+        <div class="section-head" style="padding-top:0; padding-bottom: 20px;">
+            <input type="text" id="menu-search" class="field" placeholder="Search for dishes (e.g. Pizza)..." style="max-width: 400px; margin: 0 auto;">
+        </div>
+        <div class="menu-categories" id="diet-filters" style="margin-bottom: 12px; padding-bottom: 0;">
+            <div class="cat-pill active" data-filter="all">All Diets</div>
+            <div class="cat-pill" data-filter="veg">🌿 Veg</div>
+            <div class="cat-pill" data-filter="nonveg">🍗 Non-Veg</div>
+            <div class="cat-pill" data-filter="vegan">🥗 Vegan</div>
+        </div>
+        <div class="menu-categories" id="category-filters">
+            <div class="cat-pill active" data-filter="all">🍽️ All Items</div>
+            <div class="cat-pill" data-filter="burger">🍔 Burgers</div>
+            <div class="cat-pill" data-filter="pizza">🍕 Pizza</div>
+            <div class="cat-pill" data-filter="healthy">🥗 Healthy</div>
+            <div class="cat-pill" data-filter="noodles">🍜 Noodles</div>
+            <div class="cat-pill" data-filter="drink">☕ Drinks</div>
+        </div>
+        <div class="menu-grid">
+            <div class="card" data-category="burger" data-diet="nonveg">
+                <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Classic Burger"><div class="card-badge">🔥 Bestseller</div><div class="card-rating">⭐ 4.8</div></div>
+                <div class="card-body"><h3>Classic Beef Burger</h3><div class="dish-meta"><span class="meta-tag">⏱️ 15 min</span><span class="meta-tag">🔥 550 kcal</span></div><p class="card-desc">Juicy patty, fresh lettuce, tomato & our secret sauce in a toasted bun.</p><div class="stock-info high">✔ 24 remaining</div><div class="card-footer"><div class="price">₹150</div><button class="btn btn-red" onclick="addToCart('Classic Beef Burger', 150)">+ Add</button></div></div>
+            </div>
+            <div class="card" data-category="pizza" data-diet="veg">
+                <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80" alt="Margherita Pizza"><div class="card-badge veg">🌿 Veg</div><div class="card-rating">⭐ 4.6</div></div>
+                <div class="card-body"><h3>Margherita Pizza</h3><div class="dish-meta"><span class="meta-tag">⏱️ 20 min</span><span class="meta-tag">🔥 600 kcal</span></div><p class="card-desc">Classic tomato base, mozzarella cheese & fresh basil on a crispy crust.</p><div class="stock-info low">⚠️ Only 3 left!</div><div class="card-footer"><div class="price">₹250</div><button class="btn btn-red" onclick="addToCart('Margherita Pizza', 250)">+ Add</button></div></div>
+            </div>
+            <div class="card" data-category="noodles" data-diet="vegan">
+                <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500&q=80" alt="Hakka Noodles"><div class="card-badge veg">🌿 Vegan</div><div class="card-rating">⭐ 4.5</div></div>
+                <div class="card-body"><h3>Hakka Noodles</h3><div class="dish-meta"><span class="meta-tag">⏱️ 10 min</span><span class="meta-tag">🔥 350 kcal</span></div><p class="card-desc">Wok-tossed noodles with fresh veggies in a savory Indo-Chinese sauce.</p><div class="stock-info out">❌ Sold Out</div><div class="card-footer"><div class="price">₹150</div><button class="btn btn-red" disabled>Sold Out</button></div></div>
+            </div>
+            <div class="card" data-category="healthy" data-diet="veg">
+                <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&q=80" alt="Paneer Wrap"><div class="card-badge veg">🌿 Veg</div><div class="card-rating">⭐ 4.4</div></div>
+                <div class="card-body"><h3>Paneer Wrap</h3><div class="dish-meta"><span class="meta-tag">⏱️ 8 min</span><span class="meta-tag">🔥 420 kcal</span></div><p class="card-desc">Grilled paneer, mint chutney & crunchy veggies rolled in a soft wheat paratha.</p><div class="stock-info high">✔ 18 remaining</div><div class="card-footer"><div class="price">₹90</div><button class="btn btn-red" onclick="addToCart('Paneer Wrap', 90)">+ Add</button></div></div>
+            </div>
+            <div class="card" data-category="healthy" data-diet="veg">
+                <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500&q=80" alt="Fried Rice"><div class="card-badge">🔥 Popular</div><div class="card-rating">⭐ 4.7</div></div>
+                <div class="card-body"><h3>Veg Fried Rice</h3><div class="dish-meta"><span class="meta-tag">⏱️ 12 min</span><span class="meta-tag">🔥 380 kcal</span></div><p class="card-desc">Fragrant basmati rice stir-fried with mixed vegetables & soy sauce.</p><div class="stock-info low">⚠️ Only 5 left!</div><div class="card-footer"><div class="price">₹130</div><button class="btn btn-red" onclick="addToCart('Veg Fried Rice', 130)">+ Add</button></div></div>
+            </div>
+            <div class="card" data-category="drink" data-diet="veg">
+                <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=500&q=80" alt="Cold Coffee"><div class="card-badge" style="background:#7c3aed;">☕ Drink</div><div class="card-rating">⭐ 4.9</div></div>
+                <div class="card-body"><h3>Cold Coffee</h3><div class="dish-meta"><span class="meta-tag">⏱️ 5 min</span><span class="meta-tag">🔥 220 kcal</span></div><p class="card-desc">Rich blended cold coffee with a scoop of vanilla ice cream. Campus favourite.</p><div class="stock-info out">❌ Sold Out</div><div class="card-footer"><div class="price">₹80</div><button class="btn btn-red" disabled>Sold Out</button></div></div>
+            </div>
+        </div>
+        <footer class="site-footer">
+            <div class="footer-bottom">&copy; 2026 CampusBites Inc. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <div id="page-cart" class="page">
+        <header>
+            <div class="logo" onclick="navigateTo('page-home')">Campus<span>Bites</span></div>
+            <nav><a href="menu.html">← Menu</a></nav>
+        </header>
+        <div class="cart-wrap">
+            <div class="cart-box">
+                <h2>Your Cart</h2>
+                <div id="cart-items"></div>
+                <div class="cart-total">
+                    <span>Total</span>
+                    <strong id="cart-total-price">₹0</strong>
+                </div>
+                <button class="btn btn-green" style="width:100%;margin-top:20px;padding:14px;" onclick="navigateTo('page-checkout')">Proceed to Checkout</button>
+                <a href="menu.html" style="display:block;text-align:center;margin-top:14px;font-size:0.88rem;color:var(--muted);cursor:pointer;">← Continue Shopping</a>
+            </div>
+        </div>
+        <footer class="site-footer">
+            <div class="footer-bottom">&copy; 2026 CampusBites Inc. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <div id="page-checkout" class="page">
+        <header>
+            <div class="logo" onclick="navigateTo('page-home')">Campus<span>Bites</span></div>
+            <nav><a href="cart.html">← Cart</a></nav>
+        </header>
+        <div class="checkout-wrap">
+            <div class="checkout-box">
+                <h2>Checkout</h2>
+                <p class="sub">Almost there — enter your delivery details</p>
+                <div class="amount-tag">
+                    <span>Amount to pay</span>
+                    <strong id="checkout-price">₹0</strong>
+                </div>
+                <label class="field-label">Delivery Address</label>
+                <input class="field" type="text" placeholder="Hostel Name & Room Number">
+                <label class="field-label">Phone Number</label>
+                <input class="field" type="tel" placeholder="+91 XXXXX XXXXX">
+                <label class="field-label">Payment Method</label>
+                <select class="field">
+                    <option value="">Select Payment Method</option>
+                    <option>UPI / GPay</option>
+                    <option>Credit/Debit Card</option>
+                    <option>Cash on Delivery</option>
+                </select>
+                <button class="btn btn-red" style="width:100%;padding:14px;margin-top:8px;" onclick="navigateTo('page-success')">Confirm Order →</button>
+            </div>
+        </div>
+        <footer class="site-footer">
+            <div class="footer-bottom">&copy; 2026 CampusBites Inc. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <div id="page-success" class="page">
+        <header>
+            <div class="logo" onclick="navigateTo('page-home')">Campus<span>Bites</span></div>
+        </header>
+        <div class="success-wrap">
+            <div class="success-box">
+                <div class="check-circle">✓</div>
+                <h2>Order Placed!</h2>
+                <p>Your food is being prepared and will be delivered to your room shortly.</p>
+                <div class="order-id">#CB-0000</div>
+                <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">Save this order ID</p>
+                <button class="btn btn-red" style="margin-top:20px;" onclick="navigateTo('page-orders')">View My Orders</button>
+            </div>
+        </div>
+        <footer class="site-footer">
+            <div class="footer-bottom">&copy; 2026 CampusBites Inc. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <div id="page-orders" class="page">
+        <header>
+            <div class="logo" onclick="navigateTo('page-home')">Campus<span>Bites</span></div>
+            <nav><a href="index.html">Home</a><a href="menu.html">Menu</a></nav>
+        </header>
+        <div class="orders-wrap">
+            <h2>My Orders</h2>
+            <div class="order-card">
+                <div><h4>Order #CB-8839</h4><p>1× Classic Burger, 1× Margherita Pizza · <strong>₹370</strong></p></div>
+                <div class="status preparing">Preparing...</div>
+            </div>
+            <div class="order-card delivered">
+                <div><h4>Order #CB-7012</h4><p>2× Hakka Noodles · <strong>₹300</strong></p></div>
+                <div class="status delivered">Delivered ✓</div>
+            </div>
+        </div>
+        <footer class="site-footer">
+            <div class="footer-bottom">&copy; 2026 CampusBites Inc. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <div id="page-about" class="page">
+        <header>
+            <div class="logo" onclick="navigateTo('page-home')">Campus<span>Bites</span></div>
+            <nav><a href="index.html">← Home</a></nav>
+        </header>
+        <div class="about-wrap">
+            <div class="about-hero">
+                <h2>Built for student life</h2>
+                <p>CampusBites was created by students who were tired of standing in long canteen lines between lectures. We built a simple, fast food-ordering app designed specifically for the campus experience — affordable food, zero hassle.</p>
+            </div>
+            <div class="perks">
+                <div class="perk"><div class="perk-icon">⚡</div><h4>Fast Delivery</h4><p>Get food delivered directly to your hostel room.</p></div>
+                <div class="perk"><div class="perk-icon">💸</div><h4>Student Pricing</h4><p>Every item is priced keeping the budget in mind.</p></div>
+                <div class="perk"><div class="perk-icon">📱</div><h4>Easy Payments</h4><p>UPI, cards, or pay cash at your door.</p></div>
+            </div>
+        </div>
+        <footer class="site-footer">
+            <div class="footer-bottom">&copy; 2026 CampusBites Inc. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <div id="page-contact" class="page">
+        <header>
+            <div class="logo" onclick="navigateTo('page-home')">Campus<span>Bites</span></div>
+            <nav><a href="index.html">← Home</a></nav>
+        </header>
+        <div class="contact-wrap">
+            <div class="contact-box">
+                <h2>Contact Support</h2>
+                <p class="sub">Have an issue or suggestion? We'd love to hear from you.</p>
+                <input class="field" type="text" placeholder="Your Name">
+                <input class="field" type="email" placeholder="Your Email">
+                <textarea class="field" placeholder="Describe your issue or suggestion..."></textarea>
+                <button class="btn btn-dark" style="width:100%;padding:13px;" onclick="handleContact()">Submit Feedback</button>
+            </div>
+        </div>
+        <footer class="site-footer">
+            <div class="footer-bottom">&copy; 2026 CampusBites Inc. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <div id="page-login" class="page">
+        <div class="split-auth-wrap">
+            <div class="split-auth-image">
+                <div class="split-auth-quote">
+                    <h3 class="reveal active">Taste the Campus Magic</h3>
+                    <p class="reveal delay-1 active">"CampusBites changed how I survive pulling all-nighters. Fresh food at literally any hour."</p>
+                </div>
+            </div>
+            <div class="split-auth-form-area">
+                <div class="split-auth-header">
+                    <div class="logo" onclick="navigateTo('page-home')">Campus<span>Bites</span></div>
+                    <nav><a href="index.html" style="font-weight:600; color:var(--dark); text-decoration:none;">← Back home</a></nav>
+                </div>
+                <div class="auth-card">
+                    <h2>Welcome back</h2>
+                    <p class="sub">Sign in to continue ordering</p>
+                    <input class="field" type="text" placeholder="Roll Number / Username">
+                    <input class="field" type="password" placeholder="Password">
+                    <button class="btn btn-red" style="width:100%;padding:13px;font-size:1.05rem;" onclick="handleLogin()">Login</button>
+                    <div class="auth-link">New here? <a href="signup.html">Create an Account</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-signup" class="page">
+        <div class="split-auth-wrap">
+            <div class="split-auth-image">
+                <img src="https://images.unsplash.com/photo-1543362906-acfc16c68a41?q=80&w=1200" alt="Students eating food" style="width:100%; height:100%; object-fit:cover;">
+                <div class="split-auth-quote">
+                    <h3 class="reveal active">Fuel Your Studies</h3>
+                    <p class="reveal delay-1 active">Join thousands of students on campus enjoying quick, affordable, and delicious meals.</p>
+                </div>
+            </div>
+            <div class="split-auth-form-area">
+                <div class="split-auth-header">
+                    <div class="logo" onclick="navigateTo('page-home')">Campus<span>Bites</span></div>
+                    <nav><a href="index.html" style="font-weight:600; color:var(--dark); text-decoration:none;">← Back home</a></nav>
+                </div>
+                <div class="auth-card">
+                    <h2>Join CampusBites</h2>
+                    <p class="sub">Create your student account</p>
+                    <input class="field" type="text" placeholder="Full Name">
+                    <input class="field" type="email" placeholder="College Email">
+                    <input class="field" type="password" placeholder="Create Password">
+                    <button class="btn btn-dark" style="width:100%;padding:13px;font-size:1.05rem;" onclick="handleSignup()">Create Account</button>
+                    <div class="auth-link">Already registered? <a href="login.html">Login instead</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // --- 1. Global State & Cart Logic ---
+        let cart = JSON.parse(localStorage.getItem('campusCart')) || [];
+
+        function saveCart() {
+            localStorage.setItem('campusCart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            const counts = document.querySelectorAll('.cart-nav-count');
+            counts.forEach(c => c.textContent = `🛒 Cart (${cart.length})`);
+        }
+
+        function toast(msg) {
+            let t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            saveCart();
+            toast('✓ ' + name + ' added to cart!');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            if(!container) return;
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color:var(--muted);padding:20px 0;text-align:center;">Your cart is empty.<br><small>Go back to menu and add items.</small></p>';
+                document.getElementById('cart-total-price').textContent = '₹0';
+                return;
+            }
+            
+            const grouped = {};
+            cart.forEach(item => {
+                grouped[item.name] = grouped[item.name] || { price: item.price, qty: 0 };
+                grouped[item.name].qty++;
+            });
+            
+            let html = '';
+            let total = 0;
+            for (const [name, data] of Object.entries(grouped)) {
+                const subtotal = data.price * data.qty;
+                total += subtotal;
+                html += `<div class="cart-item">
+                <div><div class="cart-item-name">${name}</div><div class="cart-item-qty">×${data.qty} · ₹${data.price} each</div></div>
+                <div class="cart-item-price" style="text-align:right;">
+                    ₹${subtotal}<br>
+                    <span style="font-size:0.75rem; color:var(--red); cursor:pointer; font-weight:600;" onclick="removeFromCart('${name}')">Remove</span>
+                </div>
+                </div>`;
+            }
+            container.innerHTML = html;
+            document.getElementById('cart-total-price').textContent = '₹' + total;
+        }
+
+        function removeFromCart(name) {
+            const index = cart.findIndex(item => item.name === name);
+            if (index !== -1) {
+                cart.splice(index, 1);
+                saveCart();
+                renderCart();
+                toast('Removed 1x ' + name);
+                
+                // Live update checkout price if on that screen
+                const total = cart.reduce((s, i) => s + i.price, 0);
+                const displayObj = document.getElementById('checkout-price');
+                if (displayObj) displayObj.textContent = '₹' + (total || 0);
+            }
+        }
+
+        // --- 2. Single Page Router Logic ---
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // Show target page
+            const target = document.getElementById(pageId);
+            if(target) target.classList.add('active');
+            window.scrollTo(0, 0);
+
+            // Execute Page-Specific Triggers
+            if(pageId === 'page-cart') {
+                renderCart();
+            }
+            if(pageId === 'page-checkout') {
+                const total = cart.reduce((s, i) => s + i.price, 0);
+                document.getElementById('checkout-price').textContent = '₹' + (total || 0);
+            }
+            if(pageId === 'page-success') {
+                // Generate Order ID & Clear Cart 
+                const randomId = 'CB-' + Math.floor(1000 + Math.random() * 9000);
+                document.querySelector('#page-success .order-id').textContent = randomId;
+                cart = [];
+                saveCart();
+            }
+        }
+
+        // Intercept standard <a> links to use internal navigation
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a');
+            // If it's a relative HTML link, hijack it
+            if (link && link.getAttribute('href') && !link.getAttribute('href').startsWith('http') && !link.getAttribute('href').startsWith('#') && link.getAttribute('href').endsWith('.html')) {
+                e.preventDefault();
+                const href = link.getAttribute('href');
+                let targetId = 'page-' + href.replace('.html', '');
+                if(href === 'index.html') targetId = 'page-home';
+                navigateTo(targetId);
+            }
+        });
+
+        // Form Handlers
+        function handleLogin() { toast('✓ Logged in successfully!'); setTimeout(() => navigateTo('page-menu'), 600); }
+        function handleSignup() { toast('✓ Account created! Please log in.'); setTimeout(() => navigateTo('page-login'), 800); }
+        function handleContact() { toast('✓ Feedback submitted. Thank you!'); setTimeout(() => navigateTo('page-home'), 1000); }
+
+        // --- 3. Initializations ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Init cart counts
+            updateCartCount();
+
+            // Setup Menu Filtering
+            let currentDiet = 'all';
+            let currentCategory = 'all';
+            const dietPills = document.querySelectorAll('#diet-filters .cat-pill');
+            const catPills = document.querySelectorAll('#category-filters .cat-pill');
+            const cards = document.querySelectorAll('.card');
+
+            function applyFilters() {
+                cards.forEach(card => {
+                    const diet = card.dataset.diet;
+                    const cat = card.dataset.category;
+                    const dietMatch = (currentDiet === 'all' || diet === currentDiet || (currentDiet === 'veg' && diet === 'vegan')); 
+                    const catMatch = (currentCategory === 'all' || cat === currentCategory);
+                    
+                    if (dietMatch && catMatch) {
+                        card.classList.remove('hide');
+                        requestAnimationFrame(() => card.classList.remove('filtering'));
+                    } else {
+                        card.classList.add('filtering');
+                        setTimeout(() => { if(card.classList.contains('filtering')) card.classList.add('hide'); }, 300);
+                    }
+                });
+            }
+
+            dietPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    dietPills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    currentDiet = pill.dataset.filter;
+                    applyFilters();
+                });
+            });
+
+            catPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    catPills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    currentCategory = pill.dataset.filter;
+                    applyFilters();
+                });
+            });
+
+            // Setup Menu Search
+            const searchInput = document.getElementById('menu-search');
+            if(searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const query = e.target.value.toLowerCase();
+                    cards.forEach(card => {
+                        const title = card.querySelector('h3').textContent.toLowerCase();
+                        if (title.includes(query)) {
+                            card.classList.remove('hide', 'filtering');
+                        } else {
+                            card.classList.add('hide', 'filtering');
+                        }
+                    });
+                });
+            }
+
+            // Setup Scrollytelling Animations
+            const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>

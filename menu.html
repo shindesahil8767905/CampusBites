@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusBites</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+</head>
+<body>
+    <div id="page-menu" class="page">
+  <header>
+    <div class="logo">Campus<span>Bites</span></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cart.html">🛒 Cart</a>
+    </nav>
+  </header>
+  <div class="section-head">
+    <h2>Today's Specials</h2>
+    <p>Fresh picks from your campus canteen, updated daily</p>
+  </div>
+  <div class="menu-categories" id="diet-filters" style="margin-bottom: 12px; padding-bottom: 0;">
+    <div class="cat-pill active" data-filter="all">All Diets</div>
+    <div class="cat-pill" data-filter="veg">🌿 Veg</div>
+    <div class="cat-pill" data-filter="nonveg">🍗 Non-Veg</div>
+    <div class="cat-pill" data-filter="vegan">🥗 Vegan</div>
+  </div>
+  <div class="menu-categories" id="category-filters">
+    <div class="cat-pill active" data-filter="all">🍽️ All Items</div>
+    <div class="cat-pill" data-filter="burger">🍔 Burgers</div>
+    <div class="cat-pill" data-filter="pizza">🍕 Pizza</div>
+    <div class="cat-pill" data-filter="healthy">🥗 Healthy</div>
+    <div class="cat-pill" data-filter="noodles">🍜 Noodles</div>
+    <div class="cat-pill" data-filter="drink">☕ Drinks</div>
+  </div>
+  <div class="menu-grid">
+
+    <!-- Card 1 -->
+    <div class="card" data-category="burger" data-diet="nonveg">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Classic Burger">
+        <div class="card-badge">🔥 Bestseller</div>
+        <div class="card-rating">⭐ 4.8</div>
+      </div>
+      <div class="card-body">
+        <h3>Classic Beef Burger</h3>
+        <div class="dish-meta">
+          <span class="meta-tag">⏱️ 15 min</span>
+          <span class="meta-tag">🔥 550 kcal</span>
+          <span class="meta-tag">Contains Meat</span>
+        </div>
+        <p class="card-desc">Juicy patty, fresh lettuce, tomato & our secret sauce in a toasted bun.</p>
+        <div class="stock-info high">✔ 24 remaining</div>
+        <div class="card-footer">
+          <div class="price">₹150</div>
+          <button class="btn btn-red" onclick="addToCart('Classic Beef Burger', 150)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card" data-category="pizza" data-diet="veg">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80" alt="Margherita Pizza">
+        <div class="card-badge veg">🌿 Veg</div>
+        <div class="card-rating">⭐ 4.6</div>
+      </div>
+      <div class="card-body">
+        <h3>Margherita Pizza</h3>
+        <div class="dish-meta">
+          <span class="meta-tag">⏱️ 20 min</span>
+          <span class="meta-tag">🔥 600 kcal</span>
+          <span class="meta-tag">Contains Dairy</span>
+        </div>
+        <p class="card-desc">Classic tomato base, mozzarella cheese & fresh basil on a crispy crust.</p>
+        <div class="stock-info low">⚠️ Only 3 left!</div>
+        <div class="card-footer">
+          <div class="price">₹250</div>
+          <button class="btn btn-red" onclick="addToCart('Margherita Pizza', 250)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card" data-category="noodles" data-diet="vegan">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500&q=80" alt="Hakka Noodles">
+        <div class="card-badge veg">🌿 Vegan</div>
+        <div class="card-rating">⭐ 4.5</div>
+      </div>
+      <div class="card-body">
+        <h3>Hakka Noodles</h3>
+        <div class="dish-meta">
+          <span class="meta-tag">⏱️ 10 min</span>
+          <span class="meta-tag">🔥 350 kcal</span>
+          <span class="meta-tag">Vegan</span>
+        </div>
+        <p class="card-desc">Wok-tossed noodles with fresh veggies in a savory Indo-Chinese sauce.</p>
+        <div class="stock-info out">❌ Sold Out</div>
+        <div class="card-footer">
+          <div class="price">₹150</div>
+          <button class="btn btn-red" disabled>Sold Out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card" data-category="healthy" data-diet="veg">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&q=80" alt="Paneer Wrap">
+        <div class="card-badge veg">🌿 Veg</div>
+        <div class="card-rating">⭐ 4.4</div>
+      </div>
+      <div class="card-body">
+        <h3>Paneer Wrap</h3>
+        <div class="dish-meta">
+          <span class="meta-tag">⏱️ 8 min</span>
+          <span class="meta-tag">🔥 420 kcal</span>
+          <span class="meta-tag">Contains Dairy</span>
+        </div>
+        <p class="card-desc">Grilled paneer, mint chutney & crunchy veggies rolled in a soft wheat paratha.</p>
+        <div class="stock-info high">✔ 18 remaining</div>
+        <div class="card-footer">
+          <div class="price">₹90</div>
+          <button class="btn btn-red" onclick="addToCart('Paneer Wrap', 90)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card" data-category="healthy" data-diet="veg">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500&q=80" alt="Fried Rice">
+        <div class="card-badge">🔥 Popular</div>
+        <div class="card-rating">⭐ 4.7</div>
+      </div>
+      <div class="card-body">
+        <h3>Veg Fried Rice</h3>
+        <div class="dish-meta">
+          <span class="meta-tag">⏱️ 12 min</span>
+          <span class="meta-tag">🔥 380 kcal</span>
+          <span class="meta-tag">Gluten-Free</span>
+        </div>
+        <p class="card-desc">Fragrant basmati rice stir-fried with mixed vegetables & soy sauce.</p>
+        <div class="stock-info low">⚠️ Only 5 left!</div>
+        <div class="card-footer">
+          <div class="price">₹130</div>
+          <button class="btn btn-red" onclick="addToCart('Veg Fried Rice', 130)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card" data-category="drink" data-diet="veg">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=500&q=80" alt="Cold Coffee">
+        <div class="card-badge" style="background:#7c3aed;">☕ Drink</div>
+        <div class="card-rating">⭐ 4.9</div>
+      </div>
+      <div class="card-body">
+        <h3>Cold Coffee</h3>
+        <div class="dish-meta">
+          <span class="meta-tag">⏱️ 5 min</span>
+          <span class="meta-tag">🔥 220 kcal</span>
+          <span class="meta-tag">Contains Dairy</span>
+        </div>
+        <p class="card-desc">Rich blended cold coffee with a scoop of vanilla ice cream. Campus favourite.</p>
+        <div class="stock-info out">❌ Sold Out</div>
+        <div class="card-footer">
+          <div class="price">₹80</div>
+          <button class="btn btn-red" disabled>Sold Out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 7 NEW -->
+    <div class="card" data-category="pizza" data-diet="nonveg">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=500" alt="Chicken Tikka Pizza">
+        <div class="card-badge" style="background:#b91c1c;">🍗 Non-Veg</div>
+        <div class="card-rating">⭐ 4.8</div>
+      </div>
+      <div class="card-body">
+        <h3>Chicken Tikka Pizza</h3>
+        <div class="dish-meta">
+          <span class="meta-tag">⏱️ 22 min</span>
+          <span class="meta-tag">🔥 680 kcal</span>
+          <span class="meta-tag">Spicy</span>
+        </div>
+        <p class="card-desc">Tandoori chunks of chicken with mozzarella, onions, and jalapeños.</p>
+        <div class="stock-info high">✔ 12 remaining</div>
+        <div class="card-footer">
+          <div class="price">₹290</div>
+          <button class="btn btn-red" onclick="addToCart('Chicken Tikka Pizza', 290)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 8 NEW -->
+    <div class="card" data-category="burger" data-diet="veg">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=500" alt="Aloo Tikki Burger">
+        <div class="card-badge veg">🌿 Veg</div>
+        <div class="card-rating">⭐ 4.6</div>
+      </div>
+      <div class="card-body">
+        <h3>Aloo Tikki Burger</h3>
+        <div class="dish-meta">
+          <span class="meta-tag">⏱️ 10 min</span>
+          <span class="meta-tag">🔥 320 kcal</span>
+          <span class="meta-tag">Contains Dairy</span>
+        </div>
+        <p class="card-desc">Spicy potato patty with eggless mayo and crunchy onions.</p>
+        <div class="stock-info high">✔ 30 remaining</div>
+        <div class="card-footer">
+          <div class="price">₹70</div>
+          <button class="btn btn-red" onclick="addToCart('Aloo Tikki Burger', 70)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 9 NEW -->
+    <div class="card" data-category="healthy" data-diet="vegan">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=500" alt="Quinoa Power Bowl">
+        <div class="card-badge veg">🥗 Vegan</div>
+        <div class="card-rating">⭐ 4.9</div>
+      </div>
+      <div class="card-body">
+        <h3>Quinoa Power Bowl</h3>
+        <div class="dish-meta">
+          <span class="meta-tag">⏱️ 12 min</span>
+          <span class="meta-tag">🔥 290 kcal</span>
+          <span class="meta-tag">Gluten-Free</span>
+        </div>
+        <p class="card-desc">Fresh kale, cherry tomatoes, cucumbers, avocado, and lime vinaigrette.</p>
+        <div class="stock-info low">⚠️ Only 4 left!</div>
+        <div class="card-footer">
+          <div class="price">₹210</div>
+          <button class="btn btn-red" onclick="addToCart('Quinoa Power Bowl', 210)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 10 NEW -->
+    <div class="card" data-category="drink" data-diet="vegan">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1499638673689-79a0b5115d87?q=80&w=500" alt="Iced Lemon Tea">
+        <div class="card-badge" style="background:#059669;">🌿 Vegan</div>
+        <div class="card-rating">⭐ 4.7</div>
+      </div>
+      <div class="card-body">
+        <h3>Iced Lemon Tea</h3>
+        <div class="dish-meta">
+          <span class="meta-tag">⏱️ 3 min</span>
+          <span class="meta-tag">🔥 90 kcal</span>
+          <span class="meta-tag">Refreshing</span>
+        </div>
+        <p class="card-desc">Chilled brewed tea infused with fresh lemon and mint leaves.</p>
+        <div class="stock-info high">✔ 50+ remaining</div>
+        <div class="card-footer">
+          <div class="price">₹60</div>
+          <button class="btn btn-red" onclick="addToCart('Iced Lemon Tea', 60)">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>CampusBites</h3>
+        <p>Your premium campus food delivery. Made for students, by students.</p>
+        <div class="footer-socials">
+          <a href="#">X</a>
+          <a href="#">IG</a>
+          <a href="#">FB</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <a href="menu.html">Our Menu</a>
+        <a href="about.html">About Us</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Create Account</a>
+      </div>
+      <div class="footer-col">
+        <h3>Customer Care</h3>
+        <p>Need help with your order? We're here for you 24/7.</p>
+        <a href="mailto:support@campusbites.com">✉ support@campusbites.com</a>
+        <a href="tel:+918888888888">📞 +91 88888-88888</a>
+        <a href="contact.html">Send Feedback</a>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 CampusBites Inc. All rights reserved.
+    </div>
+  </footer>
+</div>
+    
+    <!-- Toast container will be appended by JS or hardcoded -->
+    <div id="toast" class="toast"></div>
+    <script>
+// Initialize cart from localStorage
+let cart = JSON.parse(localStorage.getItem('campusCart')) || [];
+
+function saveCart() {
+    localStorage.setItem('campusCart', JSON.stringify(cart));
+}
+
+// Ensure the total items visual or functionality works immediately
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.location.pathname.endsWith('cart.html') || window.location.pathname.endsWith('cart')) {
+        renderCart();
+    }
+    if (window.location.pathname.endsWith('checkout.html') || window.location.pathname.endsWith('checkout')) {
+        const total = cart.reduce((s, i) => s + i.price, 0);
+        document.getElementById('checkout-price').textContent = '₹' + (total || 370);
+    }
+});
+
+function toast(msg) {
+    let t = document.getElementById('toast');
+    if(!t) {
+        t = document.createElement('div');
+        t.id = 'toast';
+        t.className = 'toast';
+        document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    saveCart();
+    toast('✓ ' + name + ' added to cart!');
+}
+
+function renderCart() {
+    const container = document.getElementById('cart-items');
+    if(!container) return;
+    
+    if (cart.length === 0) {
+        container.innerHTML = '<p style="color:var(--muted);padding:20px 0;text-align:center;">Your cart is empty.<br><small>Go back to menu and add items.</small></p>';
+        document.getElementById('cart-total-price').textContent = '₹0';
+        return;
+    }
+    
+    const grouped = {};
+    cart.forEach(item => {
+        grouped[item.name] = grouped[item.name] || { price: item.price, qty: 0 };
+        grouped[item.name].qty++;
+    });
+    
+    let html = '';
+    let total = 0;
+    for (const [name, data] of Object.entries(grouped)) {
+        const subtotal = data.price * data.qty;
+        total += subtotal;
+        html += `<div class="cart-item">
+        <div><div class="cart-item-name">${name}</div><div class="cart-item-qty">×${data.qty} · ₹${data.price} each</div></div>
+        <div class="cart-item-price" style="text-align:right;">
+            ₹${subtotal}<br>
+            <span style="font-size:0.75rem; color:var(--red); cursor:pointer; font-weight:600;" onclick="removeFromCart('${name}')">Remove</span>
+        </div>
+        </div>`;
+    }
+    container.innerHTML = html;
+    document.getElementById('cart-total-price').textContent = '₹' + total;
+}
+
+function removeFromCart(name) {
+    const index = cart.findIndex(item => item.name === name);
+    if (index !== -1) {
+        cart.splice(index, 1);
+        saveCart();
+        renderCart();
+        toast('Removed 1x ' + name);
+        
+        // Update header total if on checkout
+        if (window.location.pathname.endsWith('checkout.html') || window.location.pathname.endsWith('checkout')) {
+            const total = cart.reduce((s, i) => s + i.price, 0);
+            const displayObj = document.getElementById('checkout-price');
+            if (displayObj) displayObj.textContent = '₹' + (total || 0);
+        }
+    }
+}
+
+function handleLogin() {
+    toast('✓ Logged in successfully!');
+    setTimeout(() => window.location.href = 'menu.html', 600);
+}
+
+function handleSignup() {
+    toast('✓ Account created! Please log in.');
+    setTimeout(() => window.location.href = 'login.html', 800);
+}
+
+function handleContact() {
+    toast('✓ Feedback submitted. Thank you!');
+    setTimeout(() => window.location.href = 'index.html', 1000);
+}
+
+// Menu Filtering Logic
+document.addEventListener('DOMContentLoaded', () => {
+    let currentDiet = 'all';
+    let currentCategory = 'all';
+
+    const dietPills = document.querySelectorAll('#diet-filters .cat-pill');
+    const catPills = document.querySelectorAll('#category-filters .cat-pill');
+    const cards = document.querySelectorAll('.card');
+
+    function applyFilters() {
+        cards.forEach(card => {
+            const diet = card.dataset.diet;
+            const cat = card.dataset.category;
+            
+            // Check matches
+            const dietMatch = (currentDiet === 'all' || diet === currentDiet || (currentDiet === 'veg' && diet === 'vegan')); 
+            const catMatch = (currentCategory === 'all' || cat === currentCategory);
+            
+            if (dietMatch && catMatch) {
+                card.classList.remove('hide');
+                // slight delay to allow display:block to apply before animating opacity
+                requestAnimationFrame(() => {
+                    card.classList.remove('filtering');
+                });
+            } else {
+                card.classList.add('filtering');
+                // wait for animation to finish before removing from layout
+                setTimeout(() => { 
+                    if(card.classList.contains('filtering')) card.classList.add('hide'); 
+                }, 300);
+            }
+        });
+    }
+
+    dietPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            dietPills.forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            currentDiet = pill.dataset.filter;
+            applyFilters();
+        });
+    });
+
+    catPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            catPills.forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            currentCategory = pill.dataset.filter;
+            applyFilters();
+        });
+    });
+});
+</script>
+</body>
+</html>

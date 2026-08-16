@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusBites</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+</head>
+
+<body>
+    <div id="page-about" class="page">
+        <header>
+            <div class="logo">Campus<span>Bites</span></div>
+            <nav><a href="index.html">← Home</a></nav>
+        </header>
+        <div class="about-wrap">
+            <div class="about-hero">
+                <h2>Built for student life</h2>
+                <p>CampusBites was created by students who were tired of standing in long canteen lines between
+                    lectures. We built a simple, fast food-ordering app designed specifically for the campus experience
+                    — affordable food, zero hassle.</p>
+            </div>
+            <div class="perks">
+                <div class="perk">
+                    <div class="perk-icon">⚡</div>
+                    <h4>Fast Delivery</h4>
+                    <p>Get food delivered directly to your hostel room or study hall.</p>
+                </div>
+                <div class="perk">
+                    <div class="perk-icon">💸</div>
+                    <h4>Student Pricing</h4>
+                    <p>Every item is priced keeping the student budget in mind.</p>
+                </div>
+                <div class="perk">
+                    <div class="perk-icon">📱</div>
+                    <h4>Easy Payments</h4>
+                    <p>UPI, cards, or pay cash at your door — your choice.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container will be appended by JS or hardcoded -->
+    <div id="toast" class="toast"></div>
+    <script>
+        // Initialize cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('campusCart')) || [];
+
+        function saveCart() {
+            localStorage.setItem('campusCart', JSON.stringify(cart));
+        }
+
+        // Ensure the total items visual or functionality works immediately
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.location.pathname.endsWith('cart.html') || window.location.pathname.endsWith('cart')) {
+                renderCart();
+            }
+            if (window.location.pathname.endsWith('checkout.html') || window.location.pathname.endsWith('checkout')) {
+                const total = cart.reduce((s, i) => s + i.price, 0);
+                document.getElementById('checkout-price').textContent = '₹' + (total || 370);
+            }
+        });
+
+        function toast(msg) {
+            let t = document.getElementById('toast');
+            if (!t) {
+                t = document.createElement('div');
+                t.id = 'toast';
+                t.className = 'toast';
+                document.body.appendChild(t);
+            }
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            saveCart();
+            toast('✓ ' + name + ' added to cart!');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            if (!container) return;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color:var(--muted);padding:20px 0;text-align:center;">Your cart is empty.<br><small>Go back to menu and add items.</small></p>';
+                document.getElementById('cart-total-price').textContent = '₹0';
+                return;
+            }
+
+            const grouped = {};
+            cart.forEach(item => {
+                grouped[item.name] = grouped[item.name] || { price: item.price, qty: 0 };
+                grouped[item.name].qty++;
+            });
+
+            let html = '';
+            let total = 0;
+            for (const [name, data] of Object.entries(grouped)) {
+                const subtotal = data.price * data.qty;
+                total += subtotal;
+                html += `<div class="cart-item">
+        <div><div class="cart-item-name">${name}</div><div class="cart-item-qty">×${data.qty} · ₹${data.price} each</div></div>
+        <div class="cart-item-price" style="text-align:right;">
+            ₹${subtotal}<br>
+            <span style="font-size:0.75rem; color:var(--red); cursor:pointer; font-weight:600;" onclick="removeFromCart('${name}')">Remove</span>
+        </div>
+        </div>`;
+            }
+            container.innerHTML = html;
+            document.getElementById('cart-total-price').textContent = '₹' + total;
+        }
+
+        function removeFromCart(name) {
+            const index = cart.findIndex(item => item.name === name);
+            if (index !== -1) {
+                cart.splice(index, 1);
+                saveCart();
+                renderCart();
+                toast('Removed 1x ' + name);
+
+                // Update header total if on checkout
+                if (window.location.pathname.endsWith('checkout.html') || window.location.pathname.endsWith('checkout')) {
+                    const total = cart.reduce((s, i) => s + i.price, 0);
+                    const displayObj = document.getElementById('checkout-price');
+                    if (displayObj) displayObj.textContent = '₹' + (total || 0);
+                }
+            }
+        }
+
+        function handleLogin() {
+            toast('✓ Logged in successfully!');
+            setTimeout(() => window.location.href = 'menu.html', 600);
+        }
+
+        function handleSignup() {
+            toast('✓ Account created! Please log in.');
+            setTimeout(() => window.location.href = 'login.html', 800);
+        }
+
+        function handleContact() {
+            toast('✓ Feedback submitted. Thank you!');
+            setTimeout(() => window.location.href = 'index.html', 1000);
+        }
+    </script>
+</body>
+
+</html>
